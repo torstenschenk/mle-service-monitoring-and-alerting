@@ -1,7 +1,7 @@
 # Service Monitoring and Alerting
 
 A bundle of components that cover the process of developing, tracking, serving and monitoring a Machine Learning application.
-Everything is glued together via docker-compose so that you can run it locally. We also encourage to try out [Okteto-Cloud](https://www.okteto.com/) for a free and convenient way of deploying the stack on a managed Kubernetes.
+Everything is glued together via docker-compose so that you can run it locally. 
 
 ## Components
 
@@ -14,7 +14,6 @@ Everything is glued together via docker-compose so that you can run it locally. 
 * How often is an endpoint called?
 * Are there errors?
 * How long does it take?
-* What does the model predict?
 
 ### `Grafana`📊: Visualising Serving Metrics
 [Grafana](grafana/provisioning/datasources/prometheus_ds.yml) can visualise the metrics stored in Prometheus
