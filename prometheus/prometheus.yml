@@ -12,4 +12,4 @@ scrape_configs:
       - targets:
           - 'prometheus:9090'
           - 'model-service:8080'
-          - '34.107.124.251:5000'
+          - 'MLFLow:5000'
