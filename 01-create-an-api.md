@@ -1,6 +1,6 @@
 # Create the API
 
-Before we can monitor our application, we need to create an it. 
+Before we can monitor our application, we need to create an API for it. 
 
 ## Create the API
 
