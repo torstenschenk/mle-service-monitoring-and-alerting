@@ -1,25 +1,15 @@
 # Service Monitoring and Alerting
 
-A bundle of components that cover the process of developing, tracking, serving and monitoring a Machine Learning application.
-Everything is glued together via docker-compose so that you can run it locally. 
-
-## Components
-
-### `Model-Service`🍟: Serving Model via REST
-[FastAPI-Application](service/main.py) for loading the trained Model Artifact from MLFlow and serving it via http
-
-
-### `Prometheus 💯`: Saving Serving Metrics
-[Prometheus](prometheus/prometheus.yml) tracks the metrics collected on every model call. E.g.
+In this repository we will explore how to monitor a deployed service and how to set up alerts for it. We will us Prometheus to track the metrics collected on every model call. E.g.
 * How often is an endpoint called?
 * Are there errors?
 * How long does it take?
+And we will use Grafana to visualise the metrics.
 
-### `Grafana`📊: Visualising Serving Metrics
-[Grafana](grafana/provisioning/datasources/prometheus_ds.yml) can visualise the metrics stored in Prometheus
-
-
+To run the example you need to have docker and docker-compose installed on your machine.
 ## Running Locally
 For running locally you need to have docker and docker-compose installed on your machine. Then run
 
 `docker-compose up`
+
+In the branch `deployment` you will find the instructions to set this up in GCP. Feel free to explore Prometheus and Grafana and add more metrics and Graphs in your dashboard.
