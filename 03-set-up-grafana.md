@@ -10,7 +10,7 @@ Grafana is widely adopted by the community and has a lot of plugins for differen
 
 ## Setup Grafana
 
-First we will create a new directory called grafana. Here we will create a `grafana.ini` file. This file will contain the configuration for our grafana server because we will use the standard settings this will be empty. We will also create a `provisioning` directory. Here we will create a `datasources.yml` file. This file will contain the configuration for our data sources. We will add the following lines to the file:
+First we will create a new directory called grafana. Here we will create a `grafana.ini` file. This file will contain the configuration for our grafana server because we will use the standard settings this will be empty. We will also create a `provisioning` directory. Here we will create a `prometheus_ds.yml` file under a folder named `datasources`. This file will contain the configuration for our data sources. We will add the following lines to the file:
 
 ```yml
 datasources:
@@ -23,7 +23,7 @@ datasources:
 
 The first part is the name of the data source. The second part is the access type. We will use proxy here. The third part is the type of the data source. We will use prometheus here. The fourth part is the url to the prometheus server. The last part is a boolean which defines if this data source is the default data source.
 
-Now we can create a `dashboards.yml` file. This file will contain the configuration for our dashboards. We will add the following lines to the file:
+Now we can create a folder `dashboards` and under this folder we will create a file named `all.yml` file. This file will contain the configuration for our dashboards. We will add the following lines to the file:
 
 ```yml
 - name: 'default'       # name of this dashboard configuration (not dashboard itself)
