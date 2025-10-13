@@ -1,10 +1,10 @@
 # Create the API
 
-Before we can monitor our application, we need to create an API for it. 
+Before we can **monitor our application**, we need to create an **API** for it. 
 
 ## Create the API
 
-We will create a small API using fastAPI that loads a trained model and predicts if a sentence is spam or not. You will find the code in the file `main.py` in the service directory.
+We will create a small **API** using **fastAPI** that loads a **trained model** and **predicts** if a sentence is **spam** or not. You will find the code in the file `main.py` in the service directory.
 
 ```python
 # importing the needed libraries
@@ -49,7 +49,7 @@ if __name__ == '__main__':
     uvicorn.run(app)
 ```
 
-But because we want to monitor the API with Prometheus, we need to add a few lines of code. 
+But because we want to **monitor the API** with **Prometheus**, we need to add a few lines of code. 
 
 ```python
 from prometheus_fastapi_instrumentator import Instrumentator
@@ -58,11 +58,11 @@ from prometheus_fastapi_instrumentator import Instrumentator
 app = FastAPI()
 Instrumentator().instrument(app).expose(app)
 ```
-The rest of the code stays the same. Prometheus is a monitoring tool that collects metrics from monitored targets by scraping metrics HTTP endpoints on these targets. The Prometheus FastAPI Instrumentator automatically exposes metrics about the FastAPI application it is attached to.
+The rest of the code stays the same. **Prometheus** is a **monitoring tool** that collects **metrics** from monitored targets by **scraping metrics HTTP endpoints** on these targets. The **Prometheus FastAPI Instrumentator** automatically **exposes metrics** about the FastAPI application it is attached to.
 
 ## Create the Dockerfile
 
-Now we need to create a Dockerfile to containerize our API. You will find the Dockerfile in the service directory.
+Now we need to create a **Dockerfile** to **containerize our API**. You will find the Dockerfile in the service directory.
 
 ```dockerfile
 # Use an official Python runtime as a parent image
@@ -79,5 +79,4 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
 
 ## Create the requirements.txt
 
-We also need to create a requirements.txt file to install the needed libraries. You will find the requirements.txt file in the service directory.
-
+We also need to create a **requirements.txt file** to install the **needed libraries**. You will find the requirements.txt file in the service directory.
