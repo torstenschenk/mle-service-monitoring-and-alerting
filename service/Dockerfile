@@ -1,5 +1,5 @@
 # Use official Python runtime as a parent image
-FROM python:3.11.13-bookworm
+FROM python:3.11.13-slim-bookworm
 
 # Set working directory
 WORKDIR /app

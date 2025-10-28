@@ -1,6 +1,6 @@
 # Create the API
 
-Before we can **monitor our application**, we need to create an **API** for it. 
+Before we can **monitor our application**, we need to create an **API** for it.
 
 ## Create the API
 
@@ -49,7 +49,7 @@ if __name__ == '__main__':
     uvicorn.run(app)
 ```
 
-But because we want to **monitor the API** with **Prometheus**, we need to add a few lines of code. 
+But because we want to **monitor the API** with **Prometheus**, we need to add a few lines of code.
 
 ```python
 from prometheus_fastapi_instrumentator import Instrumentator
@@ -63,6 +63,7 @@ app = FastAPI()
 # where these metrics can be accessed by Prometheus.
 Instrumentator().instrument(app).expose(app)
 ```
+
 The rest of the code stays the same. **Prometheus** is a **monitoring tool** that collects **metrics** from monitored targets by **scraping metrics HTTP endpoints** on these targets. The **Prometheus FastAPI Instrumentator** automatically **exposes metrics** about the FastAPI application it is attached to.
 
 ## Create the Dockerfile
@@ -71,7 +72,7 @@ Now we need to create a **Dockerfile** to **containerize our API**. You will fin
 
 ```dockerfile
 # Use official Python runtime as a parent image
-FROM python:3.11.13-bookworm
+FROM python:3.11.13-slim-bookworm
 
 # Set working directory
 WORKDIR /app
