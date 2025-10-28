@@ -58,14 +58,5 @@ Now you can look at the dashboard and see the metrics of the model service. Also
 
 Also try stopping the model service and watch if you can see the alerts in Prometheus.
 
-We can also add a panel to the dashboard that shows the alerts. 
-First we need to click on:
-![Add panel](images/grafana_add_panel.png)
-
-Then we need to click on:
-- Visualization
-and then on:
-
-![Singlestat](images/grafana_alerts.png)
-
-In this menu we can choose the Alert List as a panel and if you shut down the model service you should see the alert in the panel already. Now you can click on `Apply` and the panel should be added to the dashboard.
+# Conclusion
+In this tutorial we have seen how to monitor a deployed service with Prometheus and Grafana. We have set up a simple FastAPI service that serves a machine learning model and instrumented it with Prometheus metrics. We have also set up a Prometheus server to scrape the metrics from the service and a Grafana server to visualize the metrics.

@@ -283,3 +283,5 @@ Now we can create a **`service-dashboard.json` file**. This file will contain th
   "version": 1
 }
 ```
+
+This dashboard contains two graphs. The first graph shows the response time of the API. The second graph shows the number of calls per minute. You can of course create your own dashboards and add more graphs to it. And you can do this directly in the Grafana web interface and export the dashboard as json.
