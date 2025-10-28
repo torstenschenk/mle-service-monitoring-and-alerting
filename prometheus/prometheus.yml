@@ -16,7 +16,7 @@ scrape_configs:
     # The HTTP resource path on which to fetch metrics from targets.
     metrics_path: /metrics
     # A static_config allows specifying a list of targets and a common label set for them. 
-    #It is the canonical way to specify static targets in a scrape configuration.
+    # It is the canonical way to specify static targets in a scrape configuration.
     static_configs:
       - targets:
           - 'prometheus:9090'
