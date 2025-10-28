@@ -1,6 +1,6 @@
 # Create the API
 
-Before we can **monitor our application**, we need to create an **API** for it. 
+Before we can **monitor our application**, we need to create an **API** for it.
 
 ## Create the API
 
@@ -49,15 +49,21 @@ if __name__ == '__main__':
     uvicorn.run(app)
 ```
 
-But because we want to **monitor the API** with **Prometheus**, we need to add a few lines of code. 
+But because we want to **monitor the API** with **Prometheus**, we need to add a few lines of code.
 
 ```python
 from prometheus_fastapi_instrumentator import Instrumentator
 
 # creating the app
 app = FastAPI()
+
+# The Instrumentator class provides a simple way to instrument FastAPI applications for Prometheus monitoring.
+# By calling the instrument() method, it hooks into the FastAPI app to collect metrics on incoming requests,
+# response times, and other relevant data. The expose() method then sets up an endpoint (typically /metrics) 
+# where these metrics can be accessed by Prometheus.
 Instrumentator().instrument(app).expose(app)
 ```
+
 The rest of the code stays the same. **Prometheus** is a **monitoring tool** that collects **metrics** from monitored targets by **scraping metrics HTTP endpoints** on these targets. The **Prometheus FastAPI Instrumentator** automatically **exposes metrics** about the FastAPI application it is attached to.
 
 ## Create the Dockerfile
@@ -65,15 +71,20 @@ The rest of the code stays the same. **Prometheus** is a **monitoring tool** tha
 Now we need to create a **Dockerfile** to **containerize our API**. You will find the Dockerfile in the service directory.
 
 ```dockerfile
-# Use an official Python runtime as a parent image
-FROM python:3.10-slim-buster
+# Use official Python runtime as a parent image
+FROM python:3.11.13-slim-bookworm
 
-RUN mkdir /app
-COPY main.py requirements.txt model.bin /app/
-
+# Set working directory
 WORKDIR /app
+# Copy application files
+COPY main.py requirements.txt model.bin /app/
+# Expose the port the app runs on
+EXPOSE 8080
+# Install dependencies
+RUN pip install --upgrade pip 
+RUN pip install -r requirements.txt
 
-RUN pip install --upgrade pip && pip install -r requirements.txt
+# Command to run the application
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
 ```
 

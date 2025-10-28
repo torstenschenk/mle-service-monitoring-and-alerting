@@ -3,8 +3,6 @@
 Now we have all the services we need to run and monitor our application. We will combine them in a docker-compose file. We will create a new file called `docker-compose.yml` in the root directory of our project. Here we will add the following lines:
 
 ```yml
-version: '3.7'
-
 services:
     model-service:
         build:
@@ -13,8 +11,9 @@ services:
         ports:
             - 8080:8080
 
+
     prometheus:
-        image: prom/prometheus:v2.21.0
+        image: prom/prometheus:latest
         ports:
             - 9090:9090
         volumes:
@@ -30,6 +29,11 @@ services:
         volumes:
             - ./grafana:/etc/grafana/
             - grafana-data:/var/lib/grafana
+
+volumes:
+    dbdata:
+    prometheus-data:
+    grafana-data:
 ```
 
 
@@ -41,27 +45,18 @@ docker-compose up -d
 
 You can now access the services on the following urls:
 
-- Model service: http://localhost:8080
-- Prometheus: http://localhost:9090
-- Grafana: http://localhost:3000
+- **Model service**: http://localhost:8080
+- **Prometheus**: http://localhost:9090
+- **Grafana**: http://localhost:3000
 
 In Grafana you can login with the following credentials:
 
-- Username: admin
-- Password: admin
+- **Username**: `admin`
+- **Password**: `admin`
 
 Now you can look at the dashboard and see the metrics of the model service. Also try making some requests to the model service and see how the metrics change.
 
 Also try stopping the model service and watch if you can see the alerts in Prometheus.
 
-We can also add a panel to the dashboard that shows the alerts. 
-First we need to click on:
-![Add panel](images/grafana_add_panel.png)
-
-Then we need to click on:
-- Visualization
-and then on:
-
-![Singlestat](images/grafana_alerts.png)
-
-In this menu we can choose the Alert List as a panel and if you shut down the model service you should see the alert in the panel already. Now you can click on `Apply` and the panel should be added to the dashboard.
+# Conclusion
+In this tutorial we have seen how to monitor a deployed service with Prometheus and Grafana. We have set up a simple FastAPI service that serves a machine learning model and instrumented it with Prometheus metrics. We have also set up a Prometheus server to scrape the metrics from the service and a Grafana server to visualize the metrics.

@@ -1,15 +1,24 @@
 global:
+  # How frequently to scrape targets
   scrape_interval: 30s
+  # How long until a scrape request times out.
   scrape_timeout: 10s
 
+# Rule files specifies a list of globs. Rules and alerts are read from
+# all matching files.
 rule_files:
   - alert.yml
 
+# A list of scrape configurations.
 scrape_configs:
+  # The job name assigned to scraped metrics by default.
   - job_name: services
+    # The HTTP resource path on which to fetch metrics from targets.
     metrics_path: /metrics
+    # A static_config allows specifying a list of targets and a common label set for them. 
+    # It is the canonical way to specify static targets in a scrape configuration.
     static_configs:
       - targets:
           - 'prometheus:9090'
           - 'model-service:8080'
-          - 'MLFLow:5000'
+          - 'MLfLow:5000'

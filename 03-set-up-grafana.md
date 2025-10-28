@@ -20,8 +20,14 @@ datasources:
   url: http://prometheus:9090
   isDefault: true
 ```
++  `datasources:`: List of data sources to be configured in Grafana.
++  `- name: Prometheus`: The name assigned to this data source within Grafana.
++  `access: proxy`: Grafana queries Prometheus on behalf of the user.
++  `type: prometheus`: Specifies that this data source is of type Prometheus.
++  `url: http://prometheus:9090`: The URL where the Prometheus server can be accessed.
++  `isDefault: true`: Sets this data source as the default for Grafana.
 
-The first part is the name of the data source. The second part is the access type. We will use proxy here. The third part is the type of the data source. We will use prometheus here. The fourth part is the url to the prometheus server. The last part is a boolean which defines if this data source is the default data source.
+
 
 Now we can create a folder `dashboards` and under this folder we will create a file named **`all.yml` file**. This file will contain the configuration for our dashboards. We will add the following lines to the file:
 
@@ -34,7 +40,12 @@ Now we can create a folder `dashboards` and under this folder we will create a f
     folder: '/etc/grafana/dashboards' 
 ``` 
 
-The first part is the name of the dashboard configuration. The second part is the id of the organization. The third part is the folder where the dashboards are stored. The fourth part is the type of the dashboard description. The last part is the folder where the dashboards are stored.
++ `name`: This is the name of the dashboard configuration (not the dashboard itself).
++ `org_id`: This is the ID of the organization in Grafana that will hold the dashboard.
++ `folder`: This specifies the folder where the dashboards are stored.
++ `type`: This indicates the type of the dashboard description, in this case, it is a file.
++ `options`: This section contains additional options for the dashboard configuration. 
+
 
 Now we can create a **`service-dashboard.json` file**. This file will contain the configuration for our dashboard. We will create this in the `grafana/dashboards` directory. 
 
@@ -272,3 +283,5 @@ Now we can create a **`service-dashboard.json` file**. This file will contain th
   "version": 1
 }
 ```
+
+This dashboard contains two graphs. The first graph shows the response time of the API. The second graph shows the number of calls per minute. You can of course create your own dashboards and add more graphs to it. And you can do this directly in the Grafana web interface and export the dashboard as json.

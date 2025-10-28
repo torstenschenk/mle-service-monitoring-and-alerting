@@ -7,6 +7,11 @@ from prometheus_fastapi_instrumentator import Instrumentator
 
 # creating the app
 app = FastAPI()
+
+# The Instrumentator class provides a simple way to instrument FastAPI applications for Prometheus monitoring.
+# By calling the instrument() method, it hooks into the FastAPI app to collect metrics on incoming requests,
+# response times, and other relevant data. The expose() method then sets up an endpoint (typically /metrics) 
+# where these metrics can be accessed by Prometheus.
 Instrumentator().instrument(app).expose(app)
 
 # loading the model

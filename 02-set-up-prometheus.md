@@ -21,24 +21,34 @@ First we will create a new directory called prometheus. Here we will create a **
 
 ```yml
 global:
+  # How frequently to scrape targets
   scrape_interval: 30s
+  # How long until a scrape request times out.
   scrape_timeout: 10s
 
+# Rule files specifies a list of globs. Rules and alerts are read from
+# all matching files.
 rule_files:
   - alert.yml
 
+# A list of scrape configurations.
 scrape_configs:
+  # The job name assigned to scraped metrics.
   - job_name: services
+    # The HTTP resource path on which to fetch metrics from targets.
     metrics_path: /metrics
+    # A static_config allows specifying a list of targets and a common label set for them. 
+    # It is the canonical way to specify static targets in a scrape configuration.
     static_configs:
       - targets:
           - 'prometheus:9090'
           - 'model-service:8080'
+          - 'MLfLow:5000'
 ```          
 
-The first two lines are the **global configuration**. Here we define how often prometheus should scrape the metrics and how long it should wait for a response. The next line defines the **rule files**. We will only use a demo alert in this tutorial. The last part is the **scrape configuration**. Here we define the job name, the path to the metrics endpoint and the **targets**. The targets are the services we want to monitor. In our case we want to monitor the prometheus server itself and the model service. We will use the **docker container names** as the targets, which we will define later in the docker-compose file.
+The first two lines are the **global configuration**. Here we define how often **Prometheus** should scrape the metrics and how long it should wait for a response. The next line defines the **rule files**. We will only use a demo alert in this tutorial. The last part is the **scrape configuration**. Here we define the job name, the path to the metrics endpoint and the **targets**. The targets are the services we want to monitor. In our case we want to monitor the **Prometheus** server itself and the model service. We will use the **docker container names** as the targets, which we will define later in the docker-compose file.
 
-Now we can also create a demo alert. We will create a file called **`alert.yml`** in the prometheus directory. Here we will add the following lines:
+Now we can also create a demo alert. We will create a file called **`alert.yml`** in the **Prometheus** directory. Here we will add the following lines:
 
 ```yml
 groups:
