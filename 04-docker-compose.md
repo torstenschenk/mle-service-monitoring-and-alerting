@@ -3,8 +3,6 @@
 Now we have all the services we need to run and monitor our application. We will combine them in a docker-compose file. We will create a new file called `docker-compose.yml` in the root directory of our project. Here we will add the following lines:
 
 ```yml
-version: '3.7'
-
 services:
     model-service:
         build:
@@ -13,8 +11,9 @@ services:
         ports:
             - 8080:8080
 
+
     prometheus:
-        image: prom/prometheus:v2.21.0
+        image: prom/prometheus:latest
         ports:
             - 9090:9090
         volumes:
@@ -30,6 +29,11 @@ services:
         volumes:
             - ./grafana:/etc/grafana/
             - grafana-data:/var/lib/grafana
+
+volumes:
+    dbdata:
+    prometheus-data:
+    grafana-data:
 ```
 
 
@@ -41,14 +45,14 @@ docker-compose up -d
 
 You can now access the services on the following urls:
 
-- Model service: http://localhost:8080
-- Prometheus: http://localhost:9090
-- Grafana: http://localhost:3000
+- **Model service**: http://localhost:8080
+- **Prometheus**: http://localhost:9090
+- **Grafana**: http://localhost:3000
 
 In Grafana you can login with the following credentials:
 
-- Username: admin
-- Password: admin
+- **Username**: `admin`
+- **Password**: `admin`
 
 Now you can look at the dashboard and see the metrics of the model service. Also try making some requests to the model service and see how the metrics change.
 
